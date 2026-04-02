@@ -36,11 +36,10 @@
         <script src="js/labels.js"></script>
         <script src="js/leaflet.photon.js"></script>
         <script src="data/GIS_1.js"></script>
-        <script src="data/AmaeerBinSanaaVillages_2.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[26.857722573889927,40.24807360787219],[27.016609757886187,40.46422698682472]]);
+        }).fitBounds([[27.548893289273003,41.66925156711825],[27.550137385829043,41.67105622952416]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -127,7 +126,7 @@
         function pop_GIS_1(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['meter'] !== null ? autolinker.link(String(feature.properties['meter']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['Meter'] !== null ? autolinker.link(String(feature.properties['Meter']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['REMARKS'] !== null ? autolinker.link(String(feature.properties['REMARKS']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -188,69 +187,6 @@
         });
         bounds_group.addLayer(layer_GIS_1);
         map.addLayer(layer_GIS_1);
-        function pop_AmaeerBinSanaaVillages_2(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['folders'] !== null ? autolinker.link(String(feature.properties['folders']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['descriptio'] !== null ? autolinker.link(String(feature.properties['descriptio']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['altitude'] !== null ? autolinker.link(String(feature.properties['altitude']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['alt_mode'] !== null ? autolinker.link(String(feature.properties['alt_mode']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['time_begin'] !== null ? autolinker.link(String(feature.properties['time_begin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['time_end'] !== null ? autolinker.link(String(feature.properties['time_end']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['time_when'] !== null ? autolinker.link(String(feature.properties['time_when']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_AmaeerBinSanaaVillages_2_0() {
-            return {
-                pane: 'pane_AmaeerBinSanaaVillages_2',
-                opacity: 1,
-                color: 'rgba(35,35,35,0.5)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(31,120,180,0.5)',
-                interactive: true,
-            }
-        }
-        map.createPane('pane_AmaeerBinSanaaVillages_2');
-        map.getPane('pane_AmaeerBinSanaaVillages_2').style.zIndex = 402;
-        map.getPane('pane_AmaeerBinSanaaVillages_2').style['mix-blend-mode'] = 'normal';
-        var layer_AmaeerBinSanaaVillages_2 = new L.geoJson(json_AmaeerBinSanaaVillages_2, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_AmaeerBinSanaaVillages_2',
-            layerName: 'layer_AmaeerBinSanaaVillages_2',
-            pane: 'pane_AmaeerBinSanaaVillages_2',
-            onEachFeature: pop_AmaeerBinSanaaVillages_2,
-            style: style_AmaeerBinSanaaVillages_2_0,
-        });
-        bounds_group.addLayer(layer_AmaeerBinSanaaVillages_2);
-        map.addLayer(layer_AmaeerBinSanaaVillages_2);
         setBounds();
         </script>        
     </body>
