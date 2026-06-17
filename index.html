@@ -39,9 +39,9 @@
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[27.548893289273003,41.66925156711825],[27.550137385829043,41.67105622952416]]);
+        }).fitBounds([[27.37670402323274,41.57266777858691],[27.524462088106926,41.77551137869778]]);
         var hash = new L.Hash(map);
-        map.attributionControl.setPrefix('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
+        map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
         // remove popup's row if "visible-with-data"
         function removeEmptyRowsFromPopupContent(content, feature) {
@@ -143,6 +143,9 @@
                     <tr>\
                         <td colspan="2">' + (feature.properties['note'] !== null ? autolinker.link(String(feature.properties['note']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['VENDORNAME'] !== null ? autolinker.link(String(feature.properties['VENDORNAME']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
 			layer.on('popupopen', function(e) {
@@ -151,8 +154,42 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_GIS_1_0() {
-            return {
+        function style_GIS_1_0(feature) {
+            switch(String(feature.properties['note'])) {
+                case 'Dummy':
+                    return {
+                pane: 'pane_GIS_1',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,246,84,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'NOT REGISTERED':
+                    return {
+                pane: 'pane_GIS_1',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(227,26,28,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'UPDATED':
+                    return {
                 pane: 'pane_GIS_1',
                 radius: 4.0,
                 opacity: 1,
@@ -165,6 +202,24 @@
                 fillOpacity: 1,
                 fillColor: 'rgba(51,160,44,1.0)',
                 interactive: true,
+            }
+                    break;
+                default:
+                    return {
+                pane: 'pane_GIS_1',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(235,141,164,1.0)',
+                interactive: true,
+            }
+                    break;
             }
         }
         map.createPane('pane_GIS_1');
